@@ -7,9 +7,7 @@ import path from "path"
 const cwd = process.cwd()
 const filePath = path.join(cwd, "..", ".env")
 
-dotenv.config({
-    path: filePath
-})
+dotenv.config()
 
 const choices = process.env.CHIFUMI.split(",")
 
@@ -59,6 +57,8 @@ export const askPlayer = () => {
 
         if (checkMaxRound()) {
             endGame()
+
+            showMenu()
             rl.prompt()
         } else {
             askPlayer()
